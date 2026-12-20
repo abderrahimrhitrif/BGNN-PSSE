@@ -1,0 +1,99 @@
+{
+  "environment": {
+    "python": "3.12.15",
+    "platform": "Linux-7.2.9-arch1-1-x86_64-with-glibc2.44",
+    "torch": "2.11.0+cpu",
+    "pandapower": "3.4.0"
+  },
+  "classical": {
+    "case300": {
+      "case": "case300",
+      "buses": 300,
+      "branches": 411,
+      "ac_power_flow": {
+        "mean_ms": 67.66009484927054,
+        "median_ms": 66.31067399939639,
+        "std_ms": 4.509122774756515,
+        "min_ms": 61.43520800105762,
+        "max_ms": 75.61280100344447,
+        "samples": 20
+      },
+      "wls": {
+        "mean_ms": 120.6343678997655,
+        "median_ms": 119.78171399823623,
+        "std_ms": 4.8836911386581985,
+        "min_ms": 113.21484999643872,
+        "max_ms": 135.7442969965632,
+        "samples": 20
+      },
+      "wls_mean_iterations": 5.0
+    },
+    "case30": {
+      "case": "case30",
+      "buses": 30,
+      "branches": 41,
+      "ac_power_flow": {
+        "mean_ms": 36.896077600249555,
+        "median_ms": 36.652055499871494,
+        "std_ms": 0.8898375329775114,
+        "min_ms": 35.98218000115594,
+        "max_ms": 39.70044499874348,
+        "samples": 20
+      },
+      "wls": {
+        "mean_ms": 51.198554050643,
+        "median_ms": 50.54553300215048,
+        "std_ms": 1.5918743310804346,
+        "min_ms": 49.65051900217077,
+        "max_ms": 56.06813800113741,
+        "samples": 20
+      },
+      "wls_mean_iterations": 4.0
+    }
+  },
+  "gnn": {
+    "dataset": {
+      "root": "./",
+      "split": "test",
+      "num_graphs_total": 100,
+      "num_graphs_timed": 100,
+      "variable_nodes_per_graph": 60,
+      "factor_nodes_per_graph": 100,
+      "variable_feature_dim": 7,
+      "factor_feature_dim": 3
+    },
+    "device": "cpu",
+    "deterministic_gnn": {
+      "checkpoint": "best_powergrid_gnn.pth",
+      "mean_ms": 3.7264637197949924,
+      "median_ms": 3.7002784993092064,
+      "std_ms": 0.22527331816690985,
+      "min_ms": 3.490907998639159,
+      "max_ms": 4.877259998465888
+    },
+    "pfgnn": {
+      "checkpoint": "best_bayesian_powergrid_gnn.pth",
+      "single_pass": {
+        "mean_ms": 4.267582339962246,
+        "median_ms": 3.889650495693786,
+        "std_ms": 1.5338842248651166,
+        "min_ms": 3.5855329988407902,
+        "max_ms": 16.470339003717527
+      },
+      "mc_dropout": {
+        "T": 30,
+        "mean_ms": 125.64855609984079,
+        "median_ms": 125.38941750244703,
+        "std_ms": 9.859371084757687,
+        "min_ms": 110.45540800114395,
+        "max_ms": 151.44035499542952
+      }
+    }
+  },
+  "comparison": {
+    "case": "case30",
+    "wls_mean_ms": 51.198554050643,
+    "pfgnn_mean_ms": 4.267582339962246,
+    "speedup": 11.997086399766088
+  }
+}
